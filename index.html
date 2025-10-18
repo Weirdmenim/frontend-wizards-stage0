@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Profile Card — Stage 0</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root { --maxw: 920px; --pad: 1rem; --radius: 16px; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5; background: #0b1020; color: #f3f6ff; display: grid; place-items: center; padding: 2rem;
+    }
+    .wrap { width: 100%; max-width: var(--maxw); }
+    article.card {
+      display: grid; gap: 1rem; padding: clamp(1rem, 2vw, 1.5rem);
+      background: #121935; border: 1px solid #253058; border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    /* Mobile-first: stacked; tablet+ two-column */
+    .grid {
+      display: grid; gap: 1rem;
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+    @media (min-width: 720px) {
+      .grid { grid-template-columns: 200px 1fr; }
+    }
+    header h2 {
+      margin: 0; font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    }
+    figure {
+      margin: 0; position: relative; width: 100%;
+      aspect-ratio: 1 / 1; overflow: hidden; border-radius: 14px; border: 1px solid #2b3869;
+    }
+    img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .meta {
+      display: grid; gap: .75rem;
+    }
+    .row {
+      display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap;
+    }
+    .label { color: #a6b4e8; font-size: .9rem; }
+    nav ul, .list { margin: 0; padding-left: 1.25rem; }
+    nav a { text-decoration: none; }
+    nav a:link, nav a:visited { color: #8ec7ff; }
+    nav a:hover { text-decoration: underline; }
+    /* Focus visibility */
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #77f0c3; outline-offset: 2px; border-radius: 6px;
+    }
+    /* Nice focus ring for links in list */
+    nav a { padding: 2px 4px; border-radius: 6px; }
+    /* Utility chips */
+    .chips { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .chip { background:#151f43; border:1px solid #2b3869; padding:.3rem .6rem; border-radius:999px; font-size:.9rem; }
+    footer { color:#a6b4e8; font-size:.85rem; margin-top:.5rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- Root container -->
+    <article class="card" data-testid="test-profile-card" aria-labelledby="user-name">
+      <div class="grid">
+        <!-- Avatar -->
+        <figure>
+          <img
+            data-testid="test-user-avatar"
+            src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=800&q=80"
+            alt="Headshot portrait of the user" />
+        </figure>
+
+        <!-- Right column -->
+        <section class="meta">
+          <header>
+            <h2 id="user-name" data-testid="test-user-name">Your Name</h2>
+          </header>
+
+          <!-- Bio -->
+          <p data-testid="test-user-bio">
+            Software engineer and lifelong learner. I enjoy building useful things, mentoring, and shipping clean, accessible UI.
+          </p>
+
+          <!-- Current time in ms -->
+          <div class="row" aria-live="polite">
+            <span class="label">Current time (ms):</span>
+            <time data-testid="test-user-time" id="js-time" datetime=""></time>
+          </div>
+
+          <!-- Social links -->
+          <nav aria-label="Social links">
+            <ul data-testid="test-user-social-links">
+              <li><a data-testid="test-user-social-twitter" href="https://twitter.com/" target="_blank" rel="noopener noreferrer">Twitter / X</a></li>
+              <li><a data-testid="test-user-social-github" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a data-testid="test-user-social-linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            </ul>
+          </nav>
+
+          <!-- Hobbies -->
+          <section aria-labelledby="hobbies-h">
+            <h3 id="hobbies-h" class="label">Hobbies</h3>
+            <ul class="list" data-testid="test-user-hobbies">
+              <li>Reading biographies</li>
+              <li>Running</li>
+              <li>Open-source tinkering</li>
+            </ul>
+          </section>
+
+          <!-- Dislikes -->
+          <section aria-labelledby="dislikes-h">
+            <h3 id="dislikes-h" class="label">Dislikes</h3>
+            <ul class="list" data-testid="test-user-dislikes">
+              <li>Unclear requirements</li>
+              <li>Silent failing builds</li>
+              <li>Inaccessible UI</li>
+            </ul>
+          </section>
+
+          <div class="chips" aria-hidden="true">
+            <span class="chip">Semantic HTML</span>
+            <span class="chip">ARIA-friendly</span>
+            <span class="chip">Responsive</span>
+          </div>
+          <footer>Keyboard: Tab through links to see focus rings. Social links open in a new tab.</footer>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    // Set current time in milliseconds (and keep it fresh)
+    const timeEl = document.getElementById('js-time');
+    function tick() {
+      const now = Date.now();
+      timeEl.textContent = String(now);
+      timeEl.setAttribute('datetime', new Date(now).toISOString());
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
